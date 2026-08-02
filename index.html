@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviso Automation — Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-top: #eaf2ff;
+  --bg-mid: #f4f9ff;
+  --white: #ffffff;
+  --blue: #2f6fed;
+  --blue-dark: #1a45c9;
+  --blue-mid: #4f86ff;
+  --blue-light: #e9f1ff;
+  --indigo: #7c5cff;
+  --indigo-light: #f1edff;
+  --green: #16a34a;
+  --green-light: #e7f8ee;
+  --amber: #d97706;
+  --amber-light: #fef3e2;
+  --red: #dc2626;
+  --red-light: #fdeaea;
+  --heading: #0a1229;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e3ebf7;
+  --shadow: 0 10px 30px rgba(24,55,120,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 32%, #ffffff 65%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Hind Siliguri', sans-serif;
+  min-height: 100vh;
+}
+h1, h2, .display { font-family: 'Baloo Da 2', 'Hind Siliguri', sans-serif; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.container { max-width: 640px; margin: 0 auto; padding: 30px 18px 60px; }
+
+/* Icon helper */
+.icon { display: inline-block; vertical-align: -3px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sm { width: 15px; height: 15px; vertical-align: -2px; }
+.icon-md { width: 18px; height: 18px; }
+.icon-lg { width: 26px; height: 26px; }
+
+/* Header */
+.header { text-align: center; padding: 20px 0 26px; animation: fadeDown 0.6s ease both; }
+.logo-icon {
+  width: 62px; height: 62px;
+  border-radius: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 14px; color:#fff;
+  box-shadow: 0 10px 26px rgba(47,111,237,0.35);
+  overflow: hidden;
+}
+.header h1 { font-size: 1.65rem; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
+.header p { color: var(--muted); font-size: 0.9rem; }
+
+/* Generic white card */
+.card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* Video hero */
+.video-hero {
+  display: block; text-decoration: none; color: inherit;
+  border-radius: 20px; overflow: hidden; margin-bottom: 18px;
+  animation: fadeUp 0.5s 0.05s ease both;
+  transition: all 0.2s;
+}
+.video-hero:hover { box-shadow: 0 14px 34px rgba(24,55,120,0.13); transform: translateY(-1px); }
+.video-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+.video-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10,18,41,0.28); }
+.play-btn {
+  width: 54px; height: 54px; background: rgba(220,38,38,0.9);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 21px; color: #fff; padding-left: 4px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.35); transition: transform 0.2s;
+}
+.video-hero:hover .play-btn { transform: scale(1.08); }
+.video-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(255,255,255,0.92); color: var(--blue-dark);
+  font-size: 0.7rem; font-weight: 700; padding: 4px 11px;
+  border-radius: 20px; letter-spacing: 0.2px;
+  display: flex; align-items: center; gap: 5px;
+}
+.video-meta { padding: 13px 16px 15px; background: var(--white); }
+.video-title { font-size: 0.9rem; font-weight: 700; color: var(--heading); margin-bottom: 4px; }
+.video-sub { font-size: 0.76rem; color: var(--muted); }
+
+/* Thank you chip banner */
+.thank-you {
+  background: var(--blue-light);
+  border: 1px solid rgba(47,111,237,0.18);
+  border-radius: 18px; padding: 16px 20px; text-align: center;
+  margin-bottom: 14px; animation: fadeUp 0.5s 0.1s ease both;
+  font-size: 0.94rem; color: var(--blue-dark); line-height: 1.65; font-weight: 500;
+}
+.thank-you .icon { color: var(--blue); }
+
+/* Checklist row */
+.check-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
+  margin-bottom: 22px; animation: fadeUp 0.5s 0.15s ease both;
+}
+.check-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text); font-weight: 500; }
+.check-item .tick { color: var(--green); font-weight: 700; }
+
+/* Hero license card (blue gradient) */
+.license-box {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  border-radius: 24px; padding: 24px 22px; margin-bottom: 20px;
+  animation: fadeUp 0.5s 0.2s ease both;
+  box-shadow: 0 16px 38px rgba(26,69,201,0.28);
+  color: #fff;
+}
+.license-label {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.85); margin-bottom: 12px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.license-key {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700;
+  color: #fff; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.key-text { word-break: break-all; }
+.copy-btn {
+  background: #fff; color: var(--blue-dark); border: none; border-radius: 999px;
+  padding: 8px 16px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  white-space: nowrap; font-family: 'Hind Siliguri', sans-serif; transition: all 0.2s; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.copy-btn:hover { background: #eef4ff; }
+.copy-btn.copied { background: var(--green); color: #fff; }
+.multi-keys { display: flex; flex-direction: column; gap: 10px; }
+.device-key-row {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px; padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.device-label { font-size: 0.76rem; color: rgba(255,255,255,0.75); margin-bottom: 3px; }
+.device-key { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: #fff; word-break: break-all; }
+.copy-small {
+  background: rgba(255,255,255,0.95); color: var(--blue-dark); border: none;
+  border-radius: 999px; padding: 6px 12px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; font-family: 'Hind Siliguri', sans-serif; flex-shrink: 0; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.copy-small.copied { background: var(--green); color: #fff; }
+.warning-note {
+  display: flex; gap: 8px; align-items: flex-start;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px; padding: 11px 13px; margin-top: 16px;
+  font-size: 0.8rem; color: #fff; line-height: 1.6;
+}
+.warning-note .icon { flex-shrink: 0; margin-top: 2px; }
+
+/* Package badge chip */
+.pkg-badge-wrap { text-align:center; margin-bottom:20px; animation: fadeUp 0.5s 0.16s ease both; }
+.pkg-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 999px; padding: 7px 16px; font-size: 0.8rem; color: var(--blue-dark);
+  font-weight: 700; box-shadow: var(--shadow);
+}
+.pkg-badge .icon { color: var(--blue); }
+
+/* Site link box */
+.site-link-box {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  padding: 13px 18px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 12px;
+  margin-bottom: 24px; animation: fadeUp 0.5s 0.24s ease both; box-shadow: var(--shadow);
+}
+.site-link-box span { font-size: 0.86rem; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 7px; }
+.site-link-box .dot { color: var(--green); }
+.copy-link-btn {
+  background: var(--blue-light); color: var(--blue-dark); border: none;
+  border-radius: 999px; padding: 6px 12px; font-size: 0.74rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; font-family: 'Hind Siliguri', sans-serif;
+  flex-shrink: 0; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.copy-link-btn:hover { background: #dce9ff; }
+.copy-link-btn.copied { background: var(--green-light); color: var(--green); }
+
+/* Section */
+.section { margin-bottom: 26px; animation: fadeUp 0.5s 0.3s ease both; }
+.section-title {
+  font-size: 0.98rem; font-weight: 700; color: var(--heading);
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.section-title .icon { color: var(--blue); }
+.section-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; line-height: 1.65; }
+
+/* Settings sub-header banner */
+.sub-banner {
+  border-radius: 16px; padding: 13px 16px; margin-bottom: 10px;
+}
+.sub-banner.blue { background: var(--blue-light); border: 1px solid rgba(47,111,237,0.18); }
+.sub-banner.indigo { background: var(--indigo-light); border: 1px solid rgba(124,92,255,0.2); }
+.sub-banner-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.sub-banner.blue .sub-banner-title { color: var(--blue-dark); }
+.sub-banner.indigo .sub-banner-title { color: var(--indigo); }
+.sub-banner-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.6; }
+.sub-banner-desc strong { color: var(--heading); }
+
+/* Download cards */
+.download-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 15px 16px; margin-bottom: 9px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: all 0.2s; box-shadow: var(--shadow);
+}
+.download-card:hover { border-color: rgba(47,111,237,0.3); transform: translateY(-1px); }
+.download-card.main-card { border: 1.5px solid rgba(47,111,237,0.35); box-shadow: 0 12px 28px rgba(47,111,237,0.15); }
+.tag {
+  font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  margin-bottom: 6px; display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0.3px;
+}
+.tag-app { background: var(--blue-light); color: var(--blue-dark); border: 1px solid rgba(47,111,237,0.22); }
+.tag-ext { background: var(--indigo-light); color: var(--indigo); border: 1px solid rgba(124,92,255,0.22); }
+.tag-updated { background: var(--green-light); color: var(--green); border: 1px solid rgba(22,163,74,0.25); margin-left: 5px; }
+.card-name { font-size: 0.9rem; font-weight: 700; color: var(--heading); margin-bottom: 3px; }
+.card-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.dl-btn {
+  background: transparent; color: var(--indigo); border: 1.5px solid rgba(124,92,255,0.35);
+  border-radius: 999px; padding: 8px 16px; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; text-decoration: none; white-space: nowrap; transition: all 0.2s;
+  display: inline-block; flex-shrink: 0;
+}
+.dl-btn:hover { background: var(--indigo-light); border-color: var(--indigo); }
+.dl-btn.primary {
+  background: linear-gradient(135deg, var(--blue-mid), var(--blue-dark));
+  color: #fff; border: none; box-shadow: 0 6px 16px rgba(47,111,237,0.35);
+}
+.dl-btn.primary:hover { filter: brightness(1.06); }
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.step {
+  display: flex; gap: 13px; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.step-num {
+  width: 28px; height: 28px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-dark));
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 1px;
+}
+.step-text { font-size: 0.85rem; color: var(--text); line-height: 1.65; }
+.step-text strong { color: var(--heading); }
+.step-text a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.step-text a:hover { text-decoration: underline; }
+
+/* FAQ / accordion (reused for settings) */
+.faq-item {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  margin-bottom: 9px; overflow: hidden; transition: border-color 0.2s; box-shadow: var(--shadow);
+}
+.faq-item:hover { border-color: rgba(47,111,237,0.25); }
+.faq-q {
+  padding: 14px 16px; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; font-weight: 600; font-size: 0.87rem;
+  color: var(--heading); user-select: none; list-style: none;
+}
+.faq-q::marker { display: none; }
+.faq-q .chevron { color: var(--muted); transition: transform 0.3s; font-size: 0.72rem; flex-shrink: 0; }
+details[open] .faq-q .chevron { transform: rotate(180deg); }
+details[open] { border-color: rgba(47,111,237,0.28); }
+.faq-a {
+  padding: 4px 16px 15px; font-size: 0.83rem; color: var(--muted); line-height: 1.7;
+}
+.faq-a a { color: var(--blue); text-decoration: none; }
+.faq-a a:hover { text-decoration: underline; }
+.icon-chip {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  color: var(--blue-dark);
+}
+.state-pill {
+  font-size: 0.68rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; white-space: nowrap;
+}
+.state-on { background: var(--green-light); color: var(--green); border: 1px solid rgba(22,163,74,0.25); }
+.state-off { background: var(--red-light); color: var(--red); border: 1px solid rgba(220,38,38,0.22); }
+.code-block {
+  background: var(--blue-light); border: 1px solid rgba(47,111,237,0.18); border-radius: 10px;
+  padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--blue-dark);
+}
+.code-block.warn { background: var(--red-light); border-color: rgba(220,38,38,0.2); color: #b91c1c; }
+.note-line { margin-top: 8px; font-size: 0.77rem; color: var(--amber); display: flex; align-items: flex-start; gap: 5px; }
+.note-line .icon { color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+
+/* Browser card */
+.browser-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  padding: 15px 16px; text-align: center; text-decoration: none; color: inherit;
+  transition: all 0.2s; display:block; box-shadow: var(--shadow);
+}
+.browser-card:hover { border-color: rgba(47,111,237,0.3); transform: translateY(-1px); }
+.bname { font-weight: 700; font-size: 0.88rem; color: var(--heading); margin: 8px 0 3px; }
+.bdesc { font-size: 0.75rem; color: var(--muted); }
+
+/* Help box */
+.help-box {
+  background: var(--white); border: 1.5px dashed rgba(47,111,237,0.3);
+  border-radius: 18px; padding: 20px 20px; text-align: center;
+  margin-top: 28px; animation: fadeUp 0.5s 0.5s ease both;
+}
+.help-box p { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+.help-box strong { color: var(--blue-dark); }
+.help-box .icon { color: var(--blue); }
+
+@keyframes fadeDown { from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:480px){
+  .license-key{font-size:0.92rem;}
+  .header h1{font-size:1.4rem;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-icon"><img src="https://i.postimg.cc/ht5Gchpr/icon48.png" alt="Aviso Automation" style="width:100%;height:100%;object-fit:cover;"></div>
+    <h1>Aviso Automation</h1>
+    <p>Setup Guide &amp; Download Links</p>
+  </div>
+
+  <!-- Setup Video -->
+  <a href="https://youtube.com/shorts/acviaqxLgow?si=NJTXdQVIYnyBEc8W" target="_blank" class="video-hero card">
+    <div class="video-thumb-wrap">
+      <img src="https://img.youtube.com/vi/l9q3zDQcDMA/hqdefault.jpg" alt="Aviso Automation Setup Video" class="video-thumb">
+      <div class="play-overlay"><div class="play-btn">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+      </div></div>
+      <div class="video-badge">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Full Setup Guide
+      </div>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Aviso Automation — সম্পূর্ণ Setup গাইড</div>
+      <div class="video-sub">YouTube-এ দেখুন · tap করুন →</div>
+    </div>
+  </a>
+
+  <!-- Thank you -->
+  <div class="thank-you">
+    <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+    আপনাকে ধন্যবাদ Aviso Automation নেওয়ার জন্য!<br>
+    নিচে আপনার License Key এবং সম্পূর্ণ Setup গাইড দেওয়া আছে।
+  </div>
+
+  <!-- Checklist -->
+  <div class="check-row">
+    <div class="check-item"><span class="tick">✓</span> License Active</div>
+    <div class="check-item"><span class="tick">✓</span> Full Setup Guide</div>
+    <div class="check-item"><span class="tick">✓</span> Free Support</div>
+  </div>
+
+  <!-- License Key (hero card) -->
+  <div class="license-box">
+    <div class="license-label">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>
+      আপনার BOT LICENSE KEY
+    </div>
+    <div id="license-display">
+      <div class="license-key">
+        <span class="key-text">AVISO-KEY-LOADING</span>
+        <button class="copy-btn"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy</button>
+      </div>
+    </div>
+    <div class="warning-note">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <span>LICENSE KEY-এর Expiry Date প্রথম Activation-এর পর থেকেই গণনা শুরু হবে। প্রথম Activation না হওয়া পর্যন্ত Key-এর Expiry গণনা হবে না।</span>
+    </div>
+  </div>
+
+  <!-- Package badge -->
+  <div class="pkg-badge-wrap">
+    <span class="pkg-badge" id="pkg-badge"><svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" stroke="none"/></svg> Aviso Automation Package</span>
+  </div>
+
+  <!-- App Required Settings -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      App Required Settings <span style="font-size:0.75rem;color:var(--muted);font-weight:400;">— প্রয়োজনীয় সেটিংস</span>
+    </div>
+    <div class="section-sub">
+      Bot সঠিকভাবে চালাতে নিচের সব settings ঠিক করুন। প্রতিটি item tap করলে বিস্তারিত পথ দেখা যাবে।
+    </div>
+
+    <details class="faq-item">
+      <summary class="faq-q">
+        <div class="icon-chip"><svg class="icon icon-md" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg></div>
+        <span style="flex:1;">App Auto Start</span>
+        <span class="state-pill state-on">ON</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="faq-a">
+        <p style="margin-bottom:8px;">Auto Start চালু করুন, যাতে reboot-এর পরেও App স্বয়ংক্রিয়ভাবে চালু হয়।</p>
+        <div class="code-block">Settings → Apps → Redirect to Task → Auto Start → Enable</div>
+        <div class="note-line"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> Phone brand অনুযায়ী option ভিন্ন হতে পারে (MIUI, ColorOS, One UI ইত্যাদি)।</div>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">
+        <div class="icon-chip"><svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4"/></svg></div>
+        <span style="flex:1;">Power Saver Mode</span>
+        <span class="state-pill state-off">OFF করুন</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="faq-a">
+        <p style="margin-bottom:8px;">Power Saver / Battery Saver বন্ধ করুন। এই mode background activity সীমিত করে।</p>
+        <div class="code-block warn">Settings → Battery → Power Saving Mode → Off</div>
+      </div>
+    </details>
+
+    <details class="faq-item" style="margin-bottom:0;">
+      <summary class="faq-q">
+        <div class="icon-chip"><svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <span style="flex:1;">YouTube Picture-in-Picture</span>
+        <span class="state-pill state-off">OFF করুন</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="faq-a">
+        <p style="margin-bottom:8px;">YouTube app-এ Picture-in-Picture বন্ধ করুন। PiP চালু থাকলে bot automation-এ সমস্যা হয়।</p>
+        <div class="code-block warn">Settings → Apps → YouTube → Picture-in-Picture → Don't Allow</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Lemur Browser Setup -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      Lemur Browser Setup
+    </div>
+    <div class="section-sub">
+      Extension install করার আগে Lemur Browser-এ নিচের settings গুলো ঠিক করে নিন।
+    </div>
+
+    <details class="faq-item">
+      <summary class="faq-q">
+        <div class="icon-chip"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <span style="flex:1;">External Apps &amp; Startup</span>
+        <span class="state-pill state-on">ON</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="faq-a">
+        <p style="margin-bottom:8px;">Website থেকে external app চালু করার অনুমতি দিন।</p>
+        <div class="code-block">Lemur Browser → Settings → Additional → Using External Apps → Allow websites to launch external apps</div>
+        <p style="margin:10px 0 8px;">Startup option-এ "Open new tab" সিলেক্ট করুন।</p>
+        <div class="code-block">Lemur Browser → Settings → Additional → When Startup → Open new tab</div>
+      </div>
+    </details>
+
+    <details class="faq-item" style="margin-bottom:0;">
+      <summary class="faq-q">
+        <div class="icon-chip"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <span style="flex:1;">Homepage সেট করুন</span>
+        <span class="state-pill state-on">Required</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="faq-a">
+        <p style="margin-bottom:8px;">Browser খুললেই যাতে সরাসরি task page চালু হয়, তাই নিচের link Homepage হিসেবে যোগ করুন।</p>
+        <div class="code-block">Lemur Browser → Settings → Homepage → Add site → https://aviso.bz/tasks-youtube</div>
+      </div>
+    </details>
+
+    <div class="site-link-box" style="margin-top:10px; margin-bottom:0;">
+      <span><svg class="icon icon-sm dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/></svg> Aviso সাইটে যান</span>
+      <button class="copy-link-btn" onclick="doCopy('https://aviso.bz/tasks-youtube', this)"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy</button>
+    </div>
+  </div>
+
+  <!-- Downloads -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Links
+    </div>
+
+    <!-- APP sub-header -->
+    <div class="sub-banner blue">
+      <div class="sub-banner-title">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Automation App
+      </div>
+      <div class="sub-banner-desc">
+        নিচের <strong>App</strong> টি install করুন — এটি YouTube Video Play ও Watch Time Detect করে, Countdown শেষে স্বয়ংক্রিয়ভাবে Lemur Browser-এ ফিরিয়ে আনে।
+      </div>
+    </div>
+
+    <!-- Redirect to Task App -->
+    <div class="download-card main-card">
+      <div>
+        <span class="tag tag-app"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> APP</span>
+        <div class="card-name">Redirect to Task</div>
+        <div class="card-desc">YouTube-এ Video Play Detect করে, Watch Time Countdown করে এবং শেষে স্বয়ংক্রিয়ভাবে Lemur Browser-এ ফিরিয়ে আনে। Phone root ছাড়াই চলে।</div>
+      </div>
+      <a href="https://www.mediafire.com/file/ggc37a6md0tz0oy/Redirect+to+Task-com.redirect.to.app-1-v1.0.apk/file" target="_blank" class="dl-btn primary">Download</a>
+    </div>
+
+    <!-- EXTENSION sub-header -->
+    <div class="sub-banner indigo" style="margin-top:18px;">
+      <div class="sub-banner-title">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg>
+        Lemur Browser Extension
+      </div>
+      <div class="sub-banner-desc">
+        নিচের file গুলো <strong>Lemur Browser</strong>-এ install করতে হবে।<br>
+        ZIP download করুন → Lemur Browser → Menu (⋮) → Extensions → Load extension (zip) → file select করুন।
+      </div>
+    </div>
+
+    <!-- Captcha Solver -->
+    <div class="download-card">
+      <div>
+        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <div class="card-name">Captcha Fixer</div>
+        <div class="card-desc">Captcha আসলে স্বয়ংক্রিয়ভাবে solve করে, bot আটকায় না।</div>
+      </div>
+      <a href="https://www.mediafire.com/file/i5np1th6ustfwzg/Captcha_Solver.zip/file" target="_blank" class="dl-btn">Download</a>
+    </div>
+
+    <!-- Click Pilot -->
+    <div class="download-card">
+      <div>
+        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <div class="card-name">Click Pilot</div>
+        <div class="card-desc">Page-এ প্রয়োজনীয় click automation পরিচালনা করে, bot চালানো সহজ করে।</div>
+      </div>
+      <a href="https://www.mediafire.com/file/jt30smh19omhyb3/Click_Pilot.zip/file" target="_blank" class="dl-btn">Download</a>
+    </div>
+
+    <!-- Co Pilot -->
+    <div class="download-card">
+      <div>
+        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <div class="card-name">Co Pilot</div>
+        <div class="card-desc">Bot-এর সাথে সহায়ক হিসেবে কাজ করে, automation flow নির্বিঘ্ন রাখে।</div>
+      </div>
+      <a href="https://www.mediafire.com/file/gepeap0dlgqawef/Co_Pilot.zip/file" target="_blank" class="dl-btn">Download</a>
+    </div>
+  </div>
+
+  <!-- Setup Steps -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      Setup করার নিয়ম
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">১</div>
+        <div class="step-text">
+          <strong>Redirect to Task</strong> App install করুন।<br>
+          <a href="https://limewire.com/d/hhVtv#kTPoMsMxER" target="_blank">→ Redirect to Task Download করুন</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">২</div>
+        <div class="step-text">
+          উপরের <strong>App Required Settings</strong> অনুযায়ী সব permission ঠিক করুন, যাতে App background-এ ঠিকভাবে কাজ করে।
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">৩</div>
+        <div class="step-text">
+          উপরের সব <strong>Extension ZIP</strong> গুলো download করুন।
+          Lemur browser → Menu → Extensions → Load extension (zip) → একে একে file select করুন।
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">৪</div>
+        <div class="step-text">
+          App চালু করুন। <a href="https://aviso.bz/tasks-youtube" target="_blank">aviso.bz/tasks-youtube</a>-এ যান এবং bot চালান।
+          <strong>Screen timeout ৩০ মিনিট</strong> রাখুন যাতে bot বন্ধ না হয়।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      Recommended Browser
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.lemurbrowser.exts" target="_blank" class="browser-card">
+      <div><img src="https://i.postimg.cc/yNTqFjT9/download-(4).jpg" alt="Lemur" style="width:40px;height:40px;border-radius:10px;object-fit:cover;"></div>
+      <div class="bname">Lemur Browser</div>
+      <div class="bdesc">Extension support আছে (Recommended)</div>
+    </a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-title">
+      <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      সাধারণ প্রশ্নোত্তর
+    </div>
+
+    <details class="faq-item">
+      <summary class="faq-q">Redirect to Task App কী কাজ করে? <span class="chevron">▼</span></summary>
+      <div class="faq-a">
+        এই App পুরো YouTube Video দেখার প্রক্রিয়াটি automate করে। এটি YouTube-এ Video Play করতে সাহায্য করে, Video Play হচ্ছে কিনা তা Detect করে, এবং প্রয়োজনীয় Watch Time-এর Countdown করে। Countdown শেষ হলে এটি স্বয়ংক্রিয়ভাবে আবার Lemur Browser-এ নিয়ে যায়, যাতে Extension-এর Automation নির্বিঘ্নে চলতে থাকে।
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">কাজ কতক্ষণ পর পর আসে? <span class="chevron">▼</span></summary>
+      <div class="faq-a">
+        প্রতি <strong style="color:var(--heading)">৪০–৫০ মিনিট</strong> পর পর নতুন কাজ আসে।
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Screen বন্ধ হলে কী হবে? <span class="chevron">▼</span></summary>
+      <div class="faq-a">
+        Screen off হলে bot বন্ধ হতে পারে।
+        Phone Settings → <strong style="color:var(--heading)">Screen Timeout → ৩০ মিনিট</strong> সেট করুন।
+        অথবা App-এ "Keep Screen On" option চালু করুন।
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">সমস্যা হলে কী করব? <span class="chevron">▼</span></summary>
+      <div class="faq-a">
+        <strong style="color:var(--heading)">Screen Record</strong> করুন এবং সমস্যার বিবরণ সহ যোগাযোগ করুন।
+      </div>
+    </details>
+  </div>
+
+  <!-- Help -->
+  <div class="help-box">
+    <p>
+      <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      কোনো সমস্যা হলে <strong>Screen Record করে সমস্যার বিবরণ</strong> সহ যোগাযোগ করুন।<br>
+      আপনার সাফল্য কামনা করছি!
+      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var MAX_DEVICES = 20;
+  var raw = null;
+  try { var s = sessionStorage.getItem('aviso_key'); if (s) { raw = s; sessionStorage.removeItem('aviso_key'); } } catch(e){}
+  if (!raw) { var qk = new URLSearchParams(location.search).get('key'); if (qk) raw = qk; }
+  if (!raw) { var h = location.hash.replace(/^#/,''); if (h && h.length >= 4) raw = h; }
+  if (!raw) {
+    var pp = location.pathname.replace(/\/$/,'').split('/');
+    var ls = pp[pp.length - 1];
+    if (ls && ls !== 'delivery-macro.html' && ls !== 'index.html' && ls.length >= 6) raw = ls;
+  }
+  if (raw) raw = decodeURIComponent(raw);
+
+  var keys = [];
+  if (raw) {
+    var parts = raw.split('|').slice(0, MAX_DEVICES);
+    parts.forEach(function(k) { var t = k.trim(); if (t) keys.push(t); });
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  var COPY_ICON = '<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  var displayEl = document.getElementById('license-display');
+  var pkgBadge  = document.getElementById('pkg-badge');
+
+  if (keys.length === 0) {
+    displayEl.innerHTML = '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85);padding:6px 0;display:flex;align-items:center;gap:6px;"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> License Key detect হয়নি। Admin-এর কাছ থেকে সঠিক link নিন।</div>';
+  } else if (keys.length === 1) {
+    displayEl.innerHTML =
+      '<div class="license-key">' +
+        '<span class="key-text">' + escHtml(keys[0]) + '</span>' +
+        '<button class="copy-btn" onclick="copyKey(0)">' + COPY_ICON + ' Copy</button>' +
+      '</div>';
+  } else {
+    var html = '<div class="multi-keys">';
+    keys.forEach(function(k, i) {
+      html += '<div class="device-key-row"><div><div class="device-label">Device ' + (i+1) + '</div><div class="device-key">' + escHtml(k) + '</div></div><button class="copy-small" onclick="copyKey(' + i + ')">' + COPY_ICON + ' Copy</button></div>';
+    });
+    html += '</div>';
+    displayEl.innerHTML = html;
+  }
+
+  function getDays(k) {
+    if (!k) return null;
+    var m = k.toUpperCase().match(/AVISO-(\d+)D/);
+    return m ? parseInt(m[1]) : null;
+  }
+  var days = getDays(keys[0] || '');
+  var devTxt = keys.length > 1 ? ' · ' + keys.length + 'টি Device' : '';
+  var dayTxt = days ? ' · ' + days + ' দিন' : '';
+  pkgBadge.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" stroke="none"/></svg> Aviso Automation' + dayTxt + devTxt;
+  window._allKeys = keys;
+})();
+
+function copyKey(index) {
+  var keys = window._allKeys || [];
+  var k = keys[index] || keys[0] || '';
+  var rows = document.querySelectorAll('.device-key-row');
+  var btn = rows.length > 0 ? (rows[index] && rows[index].querySelector('button')) : document.querySelector('.copy-btn');
+  if (!btn) btn = document.querySelector('.copy-btn');
+  doCopy(k, btn);
+}
+function doCopy(text, btn) {
+  if (!btn) return;
+  var orig = btn.innerHTML;
+  var CHECK_ICON = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+  function done() {
+    btn.innerHTML = CHECK_ICON; btn.classList.add('copied');
+    setTimeout(function(){ btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+  } else { fallback(text, done); }
+}
+function fallback(text, cb) {
+  var el = document.createElement('textarea');
+  el.value = text; el.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(el); el.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(el); if (cb) cb();
+}
+</script>
+</body>
+</html>
