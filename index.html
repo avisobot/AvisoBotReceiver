@@ -236,6 +236,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .tag-app { background: var(--blue-light); color: var(--blue-dark); border: 1px solid rgba(47,111,237,0.22); }
 .tag-ext { background: var(--indigo-light); color: var(--indigo); border: 1px solid rgba(124,92,255,0.22); }
 .tag-updated { background: var(--green-light); color: var(--green); border: 1px solid rgba(22,163,74,0.25); margin-left: 5px; }
+.tag-backup { background: var(--amber-light); color: var(--amber); border: 1px solid rgba(217,119,6,0.28); margin-left: 5px; }
 .card-name { font-size: 0.9rem; font-weight: 700; color: var(--heading); margin-bottom: 3px; }
 .card-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 .dl-btn {
@@ -303,8 +304,9 @@ details[open] { border-color: rgba(47,111,237,0.28); }
   padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--blue-dark);
 }
 .code-block.warn { background: var(--red-light); border-color: rgba(220,38,38,0.2); color: #b91c1c; }
-.note-line { margin-top: 8px; font-size: 0.77rem; color: var(--amber); display: flex; align-items: flex-start; gap: 5px; }
+.note-line { margin-top: 8px; font-size: 0.77rem; color: var(--amber); display: flex; align-items: flex-start; gap: 5px; line-height: 1.55; }
 .note-line .icon { color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+.note-line a { color: var(--blue-dark); font-weight: 700; text-decoration: underline; }
 
 /* Browser card */
 .browser-card {
@@ -335,6 +337,12 @@ details[open] { border-color: rgba(47,111,237,0.28); }
 </style>
 </head>
 <body>
+<!-- Shared icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+</svg>
 <div class="container">
 
   <!-- Header -->
@@ -386,11 +394,11 @@ details[open] { border-color: rgba(47,111,237,0.28); }
     <div id="license-display">
       <div class="license-key">
         <span class="key-text">AVISO-KEY-LOADING</span>
-        <button class="copy-btn"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy</button>
+        <button class="copy-btn"><svg class="icon icon-sm"><use href="#i-copy"/></svg> Copy</button>
       </div>
     </div>
     <div class="warning-note">
-      <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <svg class="icon icon-md"><use href="#i-warn"/></svg>
       <span>LICENSE KEY-এর Expiry Date প্রথম Activation-এর পর থেকেই গণনা শুরু হবে। প্রথম Activation না হওয়া পর্যন্ত Key-এর Expiry গণনা হবে না।</span>
     </div>
   </div>
@@ -420,7 +428,7 @@ details[open] { border-color: rgba(47,111,237,0.28); }
       <div class="faq-a">
         <p style="margin-bottom:8px;">Auto Start চালু করুন, যাতে reboot-এর পরেও App স্বয়ংক্রিয়ভাবে চালু হয়।</p>
         <div class="code-block">Settings → Apps → Redirect to Task → Auto Start → Enable</div>
-        <div class="note-line"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> Phone brand অনুযায়ী option ভিন্ন হতে পারে (MIUI, ColorOS, One UI ইত্যাদি)।</div>
+        <div class="note-line"><svg class="icon icon-sm"><use href="#i-warn"/></svg> Phone brand অনুযায়ী option ভিন্ন হতে পারে (MIUI, ColorOS, One UI ইত্যাদি)।</div>
       </div>
     </details>
 
@@ -491,7 +499,7 @@ details[open] { border-color: rgba(47,111,237,0.28); }
 
     <div class="site-link-box" style="margin-top:10px; margin-bottom:0;">
       <span><svg class="icon icon-sm dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/></svg> Aviso সাইটে যান</span>
-      <button class="copy-link-btn" onclick="doCopy('https://aviso.bz/tasks-youtube', this)"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy</button>
+      <button class="copy-link-btn" onclick="doCopy('https://aviso.bz/tasks-youtube', this)"><svg class="icon icon-sm"><use href="#i-copy"/></svg> Copy</button>
     </div>
   </div>
 
@@ -526,7 +534,7 @@ details[open] { border-color: rgba(47,111,237,0.28); }
     <!-- EXTENSION sub-header -->
     <div class="sub-banner indigo" style="margin-top:18px;">
       <div class="sub-banner-title">
-        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg>
+        <svg class="icon icon-sm"><use href="#i-puzzle"/></svg>
         Lemur Browser Extension
       </div>
       <div class="sub-banner-desc">
@@ -535,34 +543,55 @@ details[open] { border-color: rgba(47,111,237,0.28); }
       </div>
     </div>
 
-    <!-- Captcha Solver -->
+    <!-- Captcha Solver (main) -->
     <div class="download-card">
       <div>
-        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <span class="tag tag-ext"><svg class="icon icon-sm"><use href="#i-puzzle"/></svg> EXTENSION</span>
         <div class="card-name">Captcha Solver</div>
         <div class="card-desc">Captcha আসলে স্বয়ংক্রিয়ভাবে solve করে, bot আটকায় না।</div>
       </div>
-      <a href="https://www.mediafire.com/file/i5np1th6ustfwzg/Captcha_Solver.zip/file" target="_blank" class="dl-btn">Download</a>
+      <a href="https://www.mediafire.com/file/ckiooporl39utx5/hCaptcha-Solver-by-NoneCap-Chrome-Web-Store.zip/file" target="_blank" class="dl-btn">Download</a>
     </div>
 
     <!-- Click Pilot -->
     <div class="download-card">
       <div>
-        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <span class="tag tag-ext"><svg class="icon icon-sm"><use href="#i-puzzle"/></svg> EXTENSION</span>
         <div class="card-name">Click Pilot</div>
         <div class="card-desc">Page-এ প্রয়োজনীয় click automation পরিচালনা করে, bot চালানো সহজ করে।</div>
       </div>
-      <a href="https://www.mediafire.com/file/jt30smh19omhyb3/Click_Pilot.zip/file" target="_blank" class="dl-btn">Download</a>
+      <a href="https://www.mediafire.com/file/s16l81cmt5obkj5/Click_Pilot_Auto.zip/file" target="_blank" class="dl-btn">Download</a>
     </div>
 
     <!-- Co Pilot -->
     <div class="download-card">
       <div>
-        <span class="tag tag-ext"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.5 2.5 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.402 2.402 0 0 1-3.409-.001l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568a2.402 2.402 0 0 1 0-3.408L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525a2.402 2.402 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.019Z"/></svg> EXTENSION</span>
+        <span class="tag tag-ext"><svg class="icon icon-sm"><use href="#i-puzzle"/></svg> EXTENSION</span>
         <div class="card-name">Co Pilot</div>
         <div class="card-desc">Bot-এর সাথে সহায়ক হিসেবে কাজ করে, automation flow নির্বিঘ্ন রাখে।</div>
       </div>
       <a href="https://www.mediafire.com/file/gepeap0dlgqawef/Co_Pilot.zip/file" target="_blank" class="dl-btn">Download</a>
+    </div>
+
+    <!-- Auto Fix after 5 minutes -->
+    <div class="download-card">
+      <div>
+        <span class="tag tag-ext"><svg class="icon icon-sm"><use href="#i-puzzle"/></svg> EXTENSION</span>
+        <div class="card-name">Auto Fix (৫ মিনিটে)</div>
+        <div class="card-desc">ব্রাউজারে কাজ চলাকালীন হঠাৎ প্রক্রিয়া থেমে গেলে বা আটকে গেলে, এই Extension ৫ মিনিট অপেক্ষা করে স্বয়ংক্রিয়ভাবে Aviso-তে কাজ পুনরায় শুরু করে।</div>
+      </div>
+      <a href="https://www.mediafire.com/file/068j6ocsfsuljmz/idle-redirect-extension.zip/file" target="_blank" class="dl-btn">Download</a>
+    </div>
+
+    <!-- Captcha Solver (backup, API key required) -->
+    <div class="download-card">
+      <div>
+        <span class="tag tag-ext"><svg class="icon icon-sm"><use href="#i-puzzle"/></svg> EXTENSION</span>
+        <div class="card-name">Captcha Solver (বিকল্প)</div>
+        <div class="card-desc">উপরের Captcha Solver কাজ না করলে এই Extension ব্যবহার করুন। এটি ব্যবহার করতে একটি <strong style="color:var(--heading)">API Key</strong> প্রয়োজন।</div>
+        <div class="note-line"><svg class="icon icon-sm"><use href="#i-warn"/></svg> <span>API Key সংগ্রহের নিয়ম জানতে <a href="https://youtu.be/e1ZiIsVBdtA?si=YTUbKpEo74_UqRAz" target="_blank">এই ভিডিওটি দেখুন</a>।</span></div>
+      </div>
+      <a href="https://www.mediafire.com/file/341zo7vohudzfdh/NopeCHA-CAPTCHA-Solver-Chrome-Web-Store+(2).zip/file" target="_blank" class="dl-btn">Download</a>
     </div>
   </div>
 
@@ -690,13 +719,13 @@ details[open] { border-color: rgba(47,111,237,0.28); }
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  var COPY_ICON = '<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var COPY_ICON = '<svg class="icon icon-sm"><use href="#i-copy"/></svg>';
 
   var displayEl = document.getElementById('license-display');
   var pkgBadge  = document.getElementById('pkg-badge');
 
   if (keys.length === 0) {
-    displayEl.innerHTML = '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85);padding:6px 0;display:flex;align-items:center;gap:6px;"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> License Key detect হয়নি। Admin-এর কাছ থেকে সঠিক link নিন।</div>';
+    displayEl.innerHTML = '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85);padding:6px 0;display:flex;align-items:center;gap:6px;"><svg class="icon icon-md"><use href="#i-warn"/></svg> License Key detect হয়নি। Admin-এর কাছ থেকে সঠিক link নিন।</div>';
   } else if (keys.length === 1) {
     displayEl.innerHTML =
       '<div class="license-key">' +
